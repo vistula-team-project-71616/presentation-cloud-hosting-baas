@@ -67,8 +67,11 @@ OPTIONS {{host}}/api/tasks
 Origin: http://localhost:5599
 Access-Control-Request-Method: POST
 
-### 13. Delete the task -> 204
+### 13. History of the task -> 200, one entry per change (second table, backend_task_events)
+GET {{host}}/api/tasks/{{taskId}}/events
+
+### 14. Delete the task -> 204, its history is deleted with it
 DELETE {{host}}/api/tasks/{{taskId}}
 
-### 14. Delete it again -> 404
+### 15. Delete it again -> 404
 DELETE {{host}}/api/tasks/{{taskId}}
