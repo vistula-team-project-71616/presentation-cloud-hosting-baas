@@ -7,7 +7,7 @@ Track: **advanced** – theory, two runnable versions of the same application, a
 
 - **Student ID 73196** – GitHub: [vistula-team-project-73196](https://github.com/vistula-team-project-73196)
   Hosting part of the presentation (static hosting, backend and database hosting, TLS), the CORS and configuration slides, narration and recording of the video, maintenance of this repository.
-- **Student ID 71616** – GitHub: `[vistula-team-project-71616](https://github.com/vistula-team-project-71616)`
+- **Student ID 71616** – GitHub: [vistula-team-project-71616](https://github.com/vistula-team-project-71616)
   Backend-as-a-Service part of the presentation (Supabase, generated REST, API keys, Row Level Security), architecture diagrams, review of the slides, speaker notes and references.
 
 Both authors agreed on the outline and the comparison of the two architectures together. AI tools were used to help prepare the slides and speaker notes, as permitted by the course rules; the authors checked the content against the official documentation listed below.
