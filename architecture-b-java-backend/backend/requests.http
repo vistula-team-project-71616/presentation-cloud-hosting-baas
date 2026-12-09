@@ -1,0 +1,74 @@
+### Requests for the REST API of architecture B (IntelliJ IDEA HTTP Client).
+### Start the backend first (./gradlew bootRun), then run the requests from top to bottom.
+
+@host = http://localhost:8080
+
+### 1. Which database is the backend connected to? -> 200
+GET {{host}}/api/info
+
+### 2. All tasks -> 200, a JSON array (empty after a fresh start with H2)
+GET {{host}}/api/tasks
+
+### 3. Create a task -> 201 + Location header (the new id is saved for the next requests)
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Prepare the slides",
+  "description": "Theory part and demo part",
+  "dueDate": "2026-12-09"
+}
+
+> {% client.global.set("taskId", response.body.id); %}
+
+### 4. One task by id -> 200
+GET {{host}}/api/tasks/{{taskId}}
+
+### 5. Replace the task with a new status -> 200
+PUT {{host}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Prepare the slides",
+  "description": "Theory part and demo part",
+  "status": "DONE",
+  "dueDate": "2026-12-09"
+}
+
+### 6. Filter by status -> 200
+GET {{host}}/api/tasks?status=DONE
+
+### 7. Validation error: the title is empty -> 400 with fieldErrors.title
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{ "title": "   " }
+
+### 8. Unknown status -> 400
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{ "title": "Task", "status": "LATER" }
+
+### 9. A task that does not exist -> 404
+GET {{host}}/api/tasks/999999
+
+### 10. An id that is not a number -> 400
+GET {{host}}/api/tasks/abc
+
+### 11. CORS preflight from the allowed origin -> 200 with Access-Control-Allow-Origin
+OPTIONS {{host}}/api/tasks
+Origin: http://localhost:5502
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
+
+### 12. CORS preflight from another origin -> 403
+OPTIONS {{host}}/api/tasks
+Origin: http://localhost:5599
+Access-Control-Request-Method: POST
+
+### 13. Delete the task -> 204
+DELETE {{host}}/api/tasks/{{taskId}}
+
+### 14. Delete it again -> 404
+DELETE {{host}}/api/tasks/{{taskId}}

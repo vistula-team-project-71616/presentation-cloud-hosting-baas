@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -24,9 +25,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Tests of the REST API against a real (in-memory) SQL database. The whole
- * path runs: controller, validation, service, repository, SQL. Every test is
- * rolled back, so the tests do not change the data for each other.
+ * Tests of the REST API against a real SQL database: in-memory H2 by default,
+ * PostgreSQL when DB_URL points to one. The whole path runs: controller,
+ * validation, service, repository, SQL. Every test is rolled back, so the
+ * tests do not change the data for each other.
  */
 @SpringBootTest
 @Transactional
@@ -39,6 +41,9 @@ public class TaskApiTests {
 
 	@Autowired
 	private TaskRepository repository;
+
+	@Value("${spring.datasource.url}")
+	private String databaseUrl;
 
 	private MockMvc mockMvc;
 
@@ -216,9 +221,11 @@ public class TaskApiTests {
 
 	@Test
 	public void shouldReportDatabaseName() throws Exception {
+		// The tests run on H2 by default and on PostgreSQL when DB_URL points to one.
+		String expected = this.databaseUrl.startsWith("jdbc:postgresql:") ? "PostgreSQL" : "H2";
 		mockMvc.perform(get("/api/info"))
 			.andExpect(status().isOk())
-			.andExpect(jsonPath("$.database").value("H2"));
+			.andExpect(jsonPath("$.database").value(expected));
 	}
 
 }
