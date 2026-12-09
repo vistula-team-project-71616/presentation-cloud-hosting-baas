@@ -20,9 +20,9 @@ Both authors agreed on the outline and the comparison of the two architectures t
 - PowerPoint: [presentation.pptx](presentation.pptx) – direct URL: https://github.com/vistula-team-project-73196/presentation-cloud-hosting-baas/blob/main/presentation.pptx
 
 **71616:**
-- GitHub repository: [https://github.com/vistula-team-project-71616/presentation-cloud-hosting-baas]
+- GitHub repository: https://github.com/vistula-team-project-71616/presentation-cloud-hosting-baas
 - YouTube recording: `TODO: add the link after upload (unlisted is fine)`
-- PowerPoint: [presentation.pptx](presentation.pptx) – direct URL: https://github.com/vistula-team-project-73196/presentation-cloud-hosting-baas/blob/main/presentation.pptx
+- PowerPoint: [presentation.pptx](presentation.pptx) – direct URL: https://github.com/vistula-team-project-71616/presentation-cloud-hosting-baas/blob/main/presentation.pptx
 
 ## Learning objectives
 
