@@ -1,0 +1,12 @@
+# Text files are stored with LF in the repository.
+* text=auto
+
+# Scripts that Linux runs (CI, Docker) must have LF even when checked out on Windows.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# Binary files: never touch line endings.
+*.png binary
+*.pptx binary
+*.jar binary
