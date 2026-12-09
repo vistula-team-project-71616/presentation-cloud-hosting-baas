@@ -3,12 +3,16 @@
 // and they are the only protection of the data. These tests call the real project
 // exactly as a browser would: with the publishable key and, where needed, a user token.
 //
-// Run (Node.js 20 or newer):   node --test architecture-a-supabase/tests/
+// Run (Node.js 20 or newer):   node --test architecture-a-supabase/tests/policies.test.mjs
 //
 // Every run signs up two new users with random addresses and a random password,
 // so "Confirm email" must be switched off in the project. The users stay in the
 // project afterwards; deleting a user needs the secret key, which a test that
 // runs with public values must not have.
+//
+// Supabase Auth checks the address and refuses "example.com" with the error
+// email_address_invalid, so the default below is a public disposable-mail domain.
+// No message is sent while "Confirm email" is off. Use TEST_EMAIL_DOMAIN to change it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -17,7 +21,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "../config.js";
 const TASKS = `${SUPABASE_URL}/rest/v1/tasks`;
 const COLUMNS = "id,user_id,title,status";
 const RETURN_ROWS = "return=representation";
-const EMAIL_DOMAIN = process.env.TEST_EMAIL_DOMAIN ?? "example.com";
+const EMAIL_DOMAIN = process.env.TEST_EMAIL_DOMAIN ?? "mailinator.com";
 
 // PostgreSQL error codes that the API passes on
 const RLS_VIOLATION = "42501";

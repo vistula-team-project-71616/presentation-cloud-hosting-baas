@@ -233,7 +233,7 @@ On Windows set the four variables with `$env:NAME = "value"` and run `gradlew.ba
 Architecture A has no backend code of ours, but its policies are code. [`tests/policies.test.mjs`](architecture-a-supabase/tests/policies.test.mjs) calls the real project as a browser would, with two freshly signed-up users, and checks that each user can reach only their own rows, that an anonymous caller reaches nothing and that the database rejects invalid tasks.
 
 ```
-node --test architecture-a-supabase/tests/
+node --test architecture-a-supabase/tests/policies.test.mjs
 ```
 
 `TODO: actual result of the policy tests.`
