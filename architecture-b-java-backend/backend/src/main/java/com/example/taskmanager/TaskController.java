@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * GET    /api/tasks            all tasks, optional filter ?status=TODO|IN_PROGRESS|DONE
  * GET    /api/tasks/{id}       one task, 404 if it does not exist
+ * GET    /api/tasks/{id}/events  history of one task, 404 if it does not exist
  * POST   /api/tasks            create, 201 with the Location header, 400 if invalid
  * PUT    /api/tasks/{id}       replace, 400 if invalid, 404 if it does not exist
  * DELETE /api/tasks/{id}       delete, 204, 404 if it does not exist
@@ -45,8 +46,12 @@ public class TaskController {
 		return service.get(id);
 	}
 
-	@PostMapping
-	public ResponseEntity<Task> create(@Valid @RequestBody TaskRequest request) {
+	@GetMapping("/{id}/events")
+	public List<TaskEvent> history(@PathVariable long id) {
+		return service.history(id);
+	}
+
+	@PostMapping	public ResponseEntity<Task> create(@Valid @RequestBody TaskRequest request) {
 		Task created = service.create(request);
 		return ResponseEntity.created(URI.create("/api/tasks/" + created.id())).body(created);
 	}

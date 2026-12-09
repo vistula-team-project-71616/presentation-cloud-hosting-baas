@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -24,9 +25,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Tests of the REST API against a real (in-memory) SQL database. The whole
- * path runs: controller, validation, service, repository, SQL. Every test is
- * rolled back, so the tests do not change the data for each other.
+ * Tests of the REST API against a real SQL database: in-memory H2 by default,
+ * PostgreSQL when DB_URL points to one. The whole path runs: controller,
+ * validation, service, repository, SQL. Every test is rolled back, so the
+ * tests do not change the data for each other.
  */
 @SpringBootTest
 @Transactional
@@ -39,6 +41,9 @@ public class TaskApiTests {
 
 	@Autowired
 	private TaskRepository repository;
+
+	@Value("${spring.datasource.url}")
+	private String databaseUrl;
 
 	private MockMvc mockMvc;
 
@@ -196,6 +201,62 @@ public class TaskApiTests {
 	}
 
 	@Test
+	public void shouldRecordHistoryOfTask() throws Exception {
+		String created = mockMvc.perform(post("/api/tasks")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+						{"title":"Write the report"}"""))
+			.andExpect(status().isCreated())
+			.andExpect(jsonPath("$.changeCount").value(1))
+			.andReturn().getResponse().getContentAsString();
+		long id = ((Number) com.jayway.jsonpath.JsonPath.read(created, "$.id")).longValue();
+
+		mockMvc.perform(put("/api/tasks/" + id)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+						{"title":"Write the report","status":"DONE"}"""))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.changeCount").value(2));
+
+		mockMvc.perform(get("/api/tasks/" + id + "/events"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$", hasSize(2)))
+			.andExpect(jsonPath("$[0].event").value("CREATED"))
+			.andExpect(jsonPath("$[0].status").value("TODO"))
+			.andExpect(jsonPath("$[1].event").value("UPDATED"))
+			.andExpect(jsonPath("$[1].status").value("DONE"));
+	}
+
+	@Test
+	public void shouldListTaskThatHasNoHistory() throws Exception {
+		// The LEFT JOIN must keep a task with no events, with a count of zero.
+		repository.insert("No history yet", null, TaskStatus.TODO, null);
+
+		mockMvc.perform(get("/api/tasks"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$", hasSize(1)))
+			.andExpect(jsonPath("$[0].changeCount").value(0));
+	}
+
+	@Test
+	public void shouldReturn404ForHistoryOfMissingTask() throws Exception {
+		mockMvc.perform(get("/api/tasks/999999/events"))
+			.andExpect(status().isNotFound());
+	}
+
+	@Test
+	public void shouldDeleteHistoryTogetherWithTask() throws Exception {
+		long id = repository.insert("To delete", null, TaskStatus.TODO, null);
+		repository.insertEvent(id, "CREATED", TaskStatus.TODO);
+
+		mockMvc.perform(delete("/api/tasks/" + id))
+			.andExpect(status().isNoContent());
+
+		// The foreign key is declared with ON DELETE CASCADE.
+		org.junit.jupiter.api.Assertions.assertEquals(0, repository.findEvents(id).size());
+	}
+
+	@Test
 	public void shouldAllowCorsPreflightFromConfiguredOrigin() throws Exception {
 		mockMvc.perform(options("/api/tasks")
 				.header(HttpHeaders.ORIGIN, ALLOWED_ORIGIN)
@@ -216,9 +277,11 @@ public class TaskApiTests {
 
 	@Test
 	public void shouldReportDatabaseName() throws Exception {
+		// The tests run on H2 by default and on PostgreSQL when DB_URL points to one.
+		String expected = this.databaseUrl.startsWith("jdbc:postgresql:") ? "PostgreSQL" : "H2";
 		mockMvc.perform(get("/api/info"))
 			.andExpect(status().isOk())
-			.andExpect(jsonPath("$.database").value("H2"));
+			.andExpect(jsonPath("$.database").value(expected));
 	}
 
 }

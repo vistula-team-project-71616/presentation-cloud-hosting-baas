@@ -4,3 +4,4 @@
 -- so the only way to the data is our Java backend. The backend connects as the table
 -- owner, and Row Level Security does not apply to the owner.
 alter table backend_tasks enable row level security;
+alter table backend_task_events enable row level security;

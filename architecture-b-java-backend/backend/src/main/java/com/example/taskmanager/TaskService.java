@@ -32,28 +32,42 @@ public class TaskService {
 		return repository.findById(id).orElseThrow(() -> new TaskNotFoundException(id));
 	}
 
+	/** The history of one task, oldest entry first. */
+	public List<TaskEvent> history(long id) {
+		get(id); // 404 when the task does not exist
+		return repository.findEvents(id);
+	}
+
+	/**
+	 * Two INSERT statements in one transaction: the task and the first entry of
+	 * its history. If the second one fails, the first one is rolled back.
+	 */
 	@Transactional
 	public Task create(TaskRequest request) {
+		TaskStatus status = statusOrDefault(request.status());
 		long id = repository.insert(
 				request.title().trim(),
 				clean(request.description()),
-				statusOrDefault(request.status()),
+				status,
 				request.dueDate());
+		repository.insertEvent(id, "CREATED", status);
 		log.info("service: created task {}", id);
 		return get(id);
 	}
 
 	@Transactional
 	public Task update(long id, TaskRequest request) {
+		TaskStatus status = statusOrDefault(request.status());
 		int changedRows = repository.update(
 				id,
 				request.title().trim(),
 				clean(request.description()),
-				statusOrDefault(request.status()),
+				status,
 				request.dueDate());
 		if (changedRows == 0) {
 			throw new TaskNotFoundException(id);
 		}
+		repository.insertEvent(id, "UPDATED", status);
 		log.info("service: updated task {}", id);
 		return get(id);
 	}
