@@ -20,7 +20,16 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class TaskRepository {
 
-	private static final String COLUMNS = "id, title, description, status, due_date, created_at";
+	/**
+	 * One row per task, with the number of its events. The LEFT JOIN keeps a
+	 * task that has no events; GROUP BY folds the joined rows back into one.
+	 */
+	private static final String SELECT_TASKS = "select t.id, t.title, t.description, t.status, t.due_date, t.created_at,"
+			+ " count(e.id) as change_count"
+			+ " from backend_tasks t left join backend_task_events e on e.task_id = t.id";
+
+	private static final String GROUP_AND_ORDER = " group by t.id, t.title, t.description, t.status, t.due_date, t.created_at"
+			+ " order by t.created_at desc, t.id desc";
 
 	private final JdbcClient jdbc;
 
@@ -29,21 +38,20 @@ public class TaskRepository {
 	}
 
 	public List<Task> findAll() {
-		return jdbc.sql("select " + COLUMNS + " from backend_tasks order by created_at desc, id desc")
+		return jdbc.sql(SELECT_TASKS + GROUP_AND_ORDER)
 			.query(TaskRepository::mapRow)
 			.list();
 	}
 
 	public List<Task> findByStatus(TaskStatus status) {
-		return jdbc.sql("select " + COLUMNS + " from backend_tasks where status = :status"
-				+ " order by created_at desc, id desc")
+		return jdbc.sql(SELECT_TASKS + " where t.status = :status" + GROUP_AND_ORDER)
 			.param("status", status.name())
 			.query(TaskRepository::mapRow)
 			.list();
 	}
 
 	public Optional<Task> findById(long id) {
-		return jdbc.sql("select " + COLUMNS + " from backend_tasks where id = :id")
+		return jdbc.sql(SELECT_TASKS + " where t.id = :id" + GROUP_AND_ORDER)
 			.param("id", id)
 			.query(TaskRepository::mapRow)
 			.optional();
@@ -80,6 +88,27 @@ public class TaskRepository {
 			.update();
 	}
 
+	/** Adds one row to the history of a task. */
+	public void insertEvent(long taskId, String event, TaskStatus status) {
+		jdbc.sql("insert into backend_task_events (task_id, event, status) values (:taskId, :event, :status)")
+			.param("taskId", taskId)
+			.param("event", event)
+			.param("status", status.name())
+			.update();
+	}
+
+	public List<TaskEvent> findEvents(long taskId) {
+		return jdbc.sql("select id, event, status, created_at from backend_task_events"
+				+ " where task_id = :taskId order by id")
+			.param("taskId", taskId)
+			.query((rs, rowNumber) -> new TaskEvent(
+					rs.getLong("id"),
+					rs.getString("event"),
+					TaskStatus.valueOf(rs.getString("status")),
+					rs.getObject("created_at", OffsetDateTime.class)))
+			.list();
+	}
+
 	private static Task mapRow(ResultSet rs, int rowNumber) throws SQLException {
 		return new Task(
 				rs.getLong("id"),
@@ -87,7 +116,8 @@ public class TaskRepository {
 				rs.getString("description"),
 				TaskStatus.valueOf(rs.getString("status")),
 				rs.getObject("due_date", LocalDate.class),
-				rs.getObject("created_at", OffsetDateTime.class));
+				rs.getObject("created_at", OffsetDateTime.class),
+				rs.getInt("change_count"));
 	}
 
 }
