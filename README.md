@@ -15,7 +15,6 @@ Both authors agreed on the outline and the comparison of the two architectures t
 ## Links
 
 **73196:**
-
 - GitHub repository: https://github.com/vistula-team-project-73196/presentation-cloud-hosting-baas
 - YouTube recording: `TODO: add the link after upload (unlisted is fine)`
 - PowerPoint: [presentation.pptx](presentation.pptx) – direct URL: https://github.com/vistula-team-project-73196/presentation-cloud-hosting-baas/blob/main/presentation.pptx
