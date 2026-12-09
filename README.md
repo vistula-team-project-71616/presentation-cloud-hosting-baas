@@ -7,14 +7,20 @@ Track: **advanced** – theory, two runnable versions of the same application, a
 
 - **Student ID 73196** – GitHub: [vistula-team-project-73196](https://github.com/vistula-team-project-73196)
   Hosting part of the presentation (static hosting, backend and database hosting, TLS), the CORS and configuration slides, narration and recording of the video, maintenance of this repository.
-- **Student ID 71616** – GitHub: `TODO: partner's course GitHub username`
+- **Student ID 71616** – GitHub: [vistula-team-project-71616](https://github.com/vistula-team-project-71616)
   Backend-as-a-Service part of the presentation (Supabase, generated REST, API keys, Row Level Security), architecture diagrams, review of the slides, speaker notes and references.
 
 Both authors agreed on the outline and the comparison of the two architectures together. AI tools were used to help prepare the slides and speaker notes, as permitted by the course rules; the authors checked the content against the official documentation listed below.
 
 ## Links
 
+**73196:**
 - GitHub repository: https://github.com/vistula-team-project-73196/presentation-cloud-hosting-baas
+- YouTube recording: `TODO: add the link after upload (unlisted is fine)`
+- PowerPoint: [presentation.pptx](presentation.pptx) – direct URL: https://github.com/vistula-team-project-73196/presentation-cloud-hosting-baas/blob/main/presentation.pptx
+
+**71616:**
+- GitHub repository: [https://github.com/vistula-team-project-71616/presentation-cloud-hosting-baas]
 - YouTube recording: `TODO: add the link after upload (unlisted is fine)`
 - PowerPoint: [presentation.pptx](presentation.pptx) – direct URL: https://github.com/vistula-team-project-73196/presentation-cloud-hosting-baas/blob/main/presentation.pptx
 

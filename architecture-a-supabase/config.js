@@ -9,5 +9,5 @@
 // anywhere else in frontend code: it bypasses Row Level Security.
 //
 // Where to find the values: Supabase dashboard → Project Settings → API Keys / Data API.
-export const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-export const SUPABASE_PUBLISHABLE_KEY = "YOUR-PUBLISHABLE-KEY";
+export const SUPABASE_URL = "https://zunvmcqkrjjbuwpwpqzn.supabase.co";
+export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LUF2Lw5gNxSjsae5lRT-ow_jS8D-kxX";
