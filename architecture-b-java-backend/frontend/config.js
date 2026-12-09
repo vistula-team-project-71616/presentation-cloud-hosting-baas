@@ -8,6 +8,6 @@
 // backend on the developer's machine. Opened from the static host, it calls
 // the hosted backend. Both addresses are public values.
 const LOCAL_API = "http://localhost:8080";
-const HOSTED_API = "https://YOUR-BACKEND.onrender.com";
+const HOSTED_API = "https://task-manager-backend-1jw4.onrender.com";
 
 export const API_BASE_URL = location.hostname === "localhost" ? LOCAL_API : HOSTED_API;
