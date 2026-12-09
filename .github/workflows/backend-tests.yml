@@ -29,3 +29,10 @@ jobs:
       # The tests use an in-memory H2 database, so the job needs no secrets at all.
       - name: Run the API tests
         run: sh ./gradlew test --no-daemon
+      # Keep the HTML report of the run, also when a test fails.
+      - name: Upload the test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-test-report
+          path: architecture-b-java-backend/backend/build/reports/tests/test
