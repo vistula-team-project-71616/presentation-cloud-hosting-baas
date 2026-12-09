@@ -19,14 +19,16 @@ Both authors agreed on the outline and on the comparison of the two architecture
 
 **73196:**
 - GitHub repository: https://github.com/vistula-team-project-73196/presentation-cloud-hosting-baas
-- YouTube recording: `TODO: add the link after upload (unlisted is fine)`
+- YouTube recording (group has received permission to publish video on OneDrive):
+https://vistulaedu-my.sharepoint.com/:f:/g/personal/yrovnia1_stu_vistula_edu_pl/IgCYXkmNsY9rTJHIh2aJq5kbAe-eOA6_-2e32Xr1YE2IVd8?e=b5ZdE9
 - PowerPoint: [presentation.pptx](presentation.pptx) – direct URL: https://github.com/vistula-team-project-73196/presentation-cloud-hosting-baas/blob/main/presentation.pptx
 - Hosted demo (both frontends): `TODO: GitHub Pages URL`
 - Hosted backend of architecture B: `TODO: backend URL`
 
 **71616:**
 - GitHub repository: https://github.com/vistula-team-project-71616/presentation-cloud-hosting-baas
-- YouTube recording: `TODO: add the link after upload (unlisted is fine)`
+- YouTube recording (group has received permission to publish video on OneDrive):
+https://vistulaedu-my.sharepoint.com/:f:/g/personal/yrovnia1_stu_vistula_edu_pl/IgCYXkmNsY9rTJHIh2aJq5kbAe-eOA6_-2e32Xr1YE2IVd8?e=b5ZdE9
 - PowerPoint: [presentation.pptx](presentation.pptx) – direct URL: https://github.com/vistula-team-project-71616/presentation-cloud-hosting-baas/blob/main/presentation.pptx
 
 ## Learning objectives
