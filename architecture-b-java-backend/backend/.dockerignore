@@ -1,0 +1,4 @@
+# Keep local build output and local secrets out of the image build
+build/
+.gradle/
+.env

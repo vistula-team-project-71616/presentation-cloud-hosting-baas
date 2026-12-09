@@ -1,0 +1,49 @@
+# Publishes both static frontends on GitHub Pages after every push to main.
+# One-time setup in the repository: Settings → Pages → Source: GitHub Actions.
+#
+#   /     start page with two links
+#   /a/   architecture A: talks to Supabase
+#   /b/   architecture B: talks to the hosted Java backend
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "architecture-a-supabase/**"
+      - "architecture-b-java-backend/frontend/**"
+      - "tools/pages-index.html"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# A newer deployment replaces one that is still running.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      # There is no build step: the site is the files themselves, without the SQL and the tests.
+      - name: Collect the static files
+        run: |
+          mkdir -p _site/a _site/b
+          cp architecture-a-supabase/*.{html,css,js} _site/a/
+          cp architecture-b-java-backend/frontend/*.{html,css,js} _site/b/
+          cp tools/pages-index.html _site/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
